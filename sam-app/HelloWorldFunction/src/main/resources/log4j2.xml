@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %X{AWS-XRAY-TRACE-ID} %-5p %c{1} - %m%n</Property>
+    </Properties>
+    <Appenders>
+        <Console name="JsonConsole" target="SYSTEM_OUT">
+            <JsonLayout complete="false" compact="true" eventEol="true" stacktraceAsString="true">
+                <KeyValuePair key="timestamp" value="$${date:yyyy-MM-dd'T'HH:mm:ss.SSSZ}"/>
+                <KeyValuePair key="correlationId" value="$${ctx:correlationId}"/>
+                <KeyValuePair key="type" value="$${ctx:type:-unknown}"/>
+                <KeyValuePair key="service" value="HelloWorldFunction"/>
+            </JsonLayout>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="com.amazonaws" level="WARN"/>
+        <Logger name="org.apache" level="WARN"/>
+        <Logger name="software.amazon" level="INFO"/>
+        <Logger name="helloworld" level="DEBUG" additivity="false">
+            <AppenderRef ref="JsonConsole"/>
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="JsonConsole"/>
+        </Root>
+    </Loggers>
+</Configuration>

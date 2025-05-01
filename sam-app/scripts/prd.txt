@@ -1,0 +1,20 @@
+AWS SAM Java Application Project Requirements
+
+Objective:
+Create a serverless application using AWS SAM with Java 17 that implements REST APIs using AWS Lambda and API Gateway.
+
+Key Requirements:
+1. Set up basic AWS SAM project structure with Java 17
+2. Implement Lambda functions with proper error handling and logging
+3. Configure API Gateway endpoints
+4. Set up unit tests and integration tests
+5. Implement monitoring and observability using AWS X-Ray
+6. Add documentation for local development and deployment
+7. Implement CI/CD pipeline configuration
+
+Technical Requirements:
+- Java 17 runtime
+- Maven for dependency management
+- AWS Lambda Powertools for logging and tracing
+- JUnit for testing
+- AWS SAM CLI for local development and deployment
